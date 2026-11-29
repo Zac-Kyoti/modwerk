@@ -20,6 +20,7 @@ sys.path.insert(0, str(ADAPTERS))
 import machine_ports  # noqa: E402
 from host_flags import SANITIZE  # noqa: E402
 FIVE = ('poly8', 'vector', 'synth', 'quantizer', 'analog-bassdrum')
+DRAFTS = ('blackpyramids',)  # ports of drafts (sdk/drafts/<id>): not in the vendored registry until listed
 INCLUDES = ['-I', OT / 'module-adapters', '-I', OT / 'elekloader', '-I', OT / 'include', '-I', ROOT / 'sdk/runtime/loader',
             '-I', ROOT / 'sdk/runtime/upload']
 
@@ -168,7 +169,7 @@ class MachineEventTests(unittest.TestCase):
                     self.assertEqual(found == 'U', kind == 'U', found)
 
     def test_ports_are_bound_to_the_sources_they_were_reviewed_against(self):
-        for name in FIVE:
+        for name in FIVE + DRAFTS:
             with self.subTest(name):
                 machine_ports.check_sources(name, machine_ports.port(name))
 
@@ -193,7 +194,7 @@ class MachineEventTests(unittest.TestCase):
         asm = shutil.which('m68k-elf-as')
         events = json.loads((OT / 'events.json').read_text())
         records = {e['event']: e['record'] for e in events['events'] if e.get('kind') == 'table'}
-        for name in FIVE:
+        for name in FIVE + DRAFTS:
             entry = machine_ports.port(name)
             text = machine_ports.glue(name, entry)
             fns = {s['fn'] for s in entry.get('subscribe', [])} | {c['data'] for c in entry.get('contribute', [])}

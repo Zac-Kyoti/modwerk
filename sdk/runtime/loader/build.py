@@ -939,7 +939,8 @@ def machine_inputs(name, adapters):
     entry = machine_ports.port(name, port_file) or {}
     root = Path(__file__).resolve().parents[3]
     ports = {'vector': ('vector_runtime.py',), 'synth': ('fm_runtime.py',), 'quantizer': ('quantizer_runtime.py',),
-             'analog-bassdrum': ('analog_bd_runtime.py', 'analog_bd_write_lease.py', 'stock_hook_write_lease.h')}
+             'analog-bassdrum': ('analog_bd_runtime.py', 'analog_bd_write_lease.py', 'stock_hook_write_lease.h'),
+             'blackpyramids': ('blackpyramids_write_lease.py',)}
     files = [Path(__file__).resolve(), adapters / 'machine_ports.py'] + [
         adapters / n for n in ports.get(name, ()) if (adapters / n).is_file()]
     out = {f.relative_to(root).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}

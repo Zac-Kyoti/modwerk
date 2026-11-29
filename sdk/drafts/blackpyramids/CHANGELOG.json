@@ -1,0 +1,13 @@
+[
+  {
+    "version": "0.1.0-experimental",
+    "date": "2026-11-04",
+    "changes": [
+      "New track machine BLKPYRAMD: a 303-style bass voice on the DSP, one on T1-T4 and one on T5-T8.",
+      "SRC: PTCH as note names, CUT, RES, ENV, DEC and ACC; SRC SETUP: WAVE, TUNE, SLID, GATE and VOL.",
+      "Lock PTCH for a melody and ACC for accents; slide trigs glide, and trigless trigs after a note tie it.",
+      "Chromatic keys over four octaves, MIDI notes and the track key play it live; its knobs stay with the track.",
+      "Known issue: not yet tested on a unit over the Modwerk base. With Scale Quantizer, set FOLLOW to OFF on its tracks."
+    ]
+  }
+]

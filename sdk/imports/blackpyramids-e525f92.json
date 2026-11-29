@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+ "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+ "moduleVersion": "0.1.0-experimental",
+ "root": "sdk/drafts/blackpyramids",
+ "modules": [
+  "blackpyramids"
+ ],
+ "authorPin": {
+  "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+  "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd"
+ },
+ "files": [
+  {
+   "path": "upstream/LICENSE",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "LICENSE",
+   "sourceBytes": 4451,
+   "sourceGitBlob": "8cd09176a276a3854ae947ab148b9b327d77e381",
+   "sourceSha256": "f1f8d5837b6df5d6e5744286e3929883253f1ee754c4f9e0494989f2ef992a05",
+   "vendoredSha256": "f1f8d5837b6df5d6e5744286e3929883253f1ee754c4f9e0494989f2ef992a05"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/README.md",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/README.md",
+   "sourceBytes": 8392,
+   "sourceGitBlob": "8eedf771f6521009177ed6ee5fab0a45d2ed6f49",
+   "sourceSha256": "57eb56b20183e88c5c78143e7ba894957c8bfc853416f86c94b40455e78fced2",
+   "vendoredSha256": "57eb56b20183e88c5c78143e7ba894957c8bfc853416f86c94b40455e78fced2"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_base_data.py",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_base_data.py",
+   "sourceBytes": 24056,
+   "sourceGitBlob": "a1bd84fe88442bd8e3f0889f47e49faeb230c2b3",
+   "sourceSha256": "c48a14d44f31be91d7df095388b0981a9d999aee1611832e56ca0a62ba47dbfa",
+   "vendoredSha256": "c48a14d44f31be91d7df095388b0981a9d999aee1611832e56ca0a62ba47dbfa"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_base_engine.asm",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_base_engine.asm",
+   "sourceBytes": 60193,
+   "sourceGitBlob": "e3fb594ba40f66f9df0b69a338052d03adec18a3",
+   "sourceSha256": "697ada87c3a424f8c1cad0843e5fa72433f1b6be7670c6e34624c06483c064f9",
+   "vendoredSha256": "697ada87c3a424f8c1cad0843e5fa72433f1b6be7670c6e34624c06483c064f9"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_dsp_A.asm",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_dsp_A.asm",
+   "sourceBytes": 60325,
+   "sourceGitBlob": "36af4c541981fef2d6916c2d1c84b9eec0dfaafe",
+   "sourceSha256": "3ee36e5869f6bd75fe9630a23f7bb46550be8297919cc6ddadd2ffa643b36a1b",
+   "vendoredSha256": "3ee36e5869f6bd75fe9630a23f7bb46550be8297919cc6ddadd2ffa643b36a1b"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_dsp_B.asm",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_dsp_B.asm",
+   "sourceBytes": 60247,
+   "sourceGitBlob": "57821d5a0b38e33f881e0cfe52ca57aebe15e06e",
+   "sourceSha256": "56d38ba5ef66ddb251c269c1cb506d89559e0d82016a05085d754fc867e270b5",
+   "vendoredSha256": "56d38ba5ef66ddb251c269c1cb506d89559e0d82016a05085d754fc867e270b5"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_dsp_data.py",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_dsp_data.py",
+   "sourceBytes": 44842,
+   "sourceGitBlob": "c345373ac90bcc571da4a67268565baba7f6faf7",
+   "sourceSha256": "0aa47511f7afa3c5cf5963b55518938821d89a8b22d8457e78324f21942b8a6e",
+   "vendoredSha256": "0aa47511f7afa3c5cf5963b55518938821d89a8b22d8457e78324f21942b8a6e"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_image.py",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_image.py",
+   "sourceBytes": 7728,
+   "sourceGitBlob": "acdf1227a5fca49e8e322da98ff620e4a83369c4",
+   "sourceSha256": "7426968347b7a341637b4e96549061f209d5fa6016eb8adc4829c2f92369f4de",
+   "vendoredSha256": "7426968347b7a341637b4e96549061f209d5fa6016eb8adc4829c2f92369f4de"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/bp_runtime.s",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/bp_runtime.s",
+   "sourceBytes": 255412,
+   "sourceGitBlob": "cb27761f46eddc428fbbcfd0724abbdb31d7e620",
+   "sourceSha256": "714f07e1b5154dc9bd8aed70330b65a3b3e36d359c671d7edcab359dd8bd07ad",
+   "vendoredSha256": "714f07e1b5154dc9bd8aed70330b65a3b3e36d359c671d7edcab359dd8bd07ad"
+  },
+  {
+   "path": "upstream/octabam-modules/blackpyramids-303/manifest.py",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "octabam-modules/blackpyramids-303/manifest.py",
+   "sourceBytes": 12911,
+   "sourceGitBlob": "9ee2c86f6c5ebdd17419ab73d2b836a6212f0220",
+   "sourceSha256": "ac49d7738f77c0bb935c0d027a61f321a8257cb5688ac6bc64b3d34040fbfc2f",
+   "vendoredSha256": "ac49d7738f77c0bb935c0d027a61f321a8257cb5688ac6bc64b3d34040fbfc2f"
+  },
+  {
+   "path": "upstream/reference/BLACKPYRAMIDS_303.md",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "reference/BLACKPYRAMIDS_303.md",
+   "sourceBytes": 39156,
+   "sourceGitBlob": "3ef6c0b02b58984352b8b21c2b7abc928213ee12",
+   "sourceSha256": "0639d1865da0fe8c4d505ce85a16b93f3ad182519c21b34464b4946e6af82f9d",
+   "vendoredSha256": "0639d1865da0fe8c4d505ce85a16b93f3ad182519c21b34464b4946e6af82f9d"
+  },
+  {
+   "path": "upstream/tools/dsp_xasm.py",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "tools/dsp_xasm.py",
+   "sourceBytes": 17434,
+   "sourceGitBlob": "662d45a41593e351f7d2399e8cc3068c4b19c0d2",
+   "sourceSha256": "459d17641a8310159d78eb3b5b19a193bc17640b1f5e1462b026d9cd657f69a4",
+   "vendoredSha256": "459d17641a8310159d78eb3b5b19a193bc17640b1f5e1462b026d9cd657f69a4"
+  },
+  {
+   "path": "upstream/tools/ot303/LICENSE.Open303.txt",
+   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+   "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+   "sourcePath": "tools/ot303/LICENSE.Open303.txt",
+   "sourceBytes": 1185,
+   "sourceGitBlob": "aed797907b4806428d990bf643f7cd31f2fe43ad",
+   "sourceSha256": "375931a5a91cb4e96137f0c5c7b95f041576f33838f581019320d1559bfde064",
+   "vendoredSha256": "3e00b890ddf22b209a8bd3aa5916d5a442baf2c02c7a5766465a9232431ecc37",
+   "note": "line endings normalized to LF (.gitattributes); the source has CRLF"
+  }
+ ],
+ "status": "WIP port, not in the catalogue: the author's BLACKPYRAMIDS_303 at its FINAL of 28 Nov 2026 (unit d73bbc34: one BLKPYRAMD per core on every path, the Part-switch round-trip fix, the 936 / 932-word voice), byte for byte under upstream/."
+}

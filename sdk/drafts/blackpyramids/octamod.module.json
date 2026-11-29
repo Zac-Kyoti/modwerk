@@ -1,0 +1,413 @@
+{
+ "schemaVersion": 2,
+ "version": "0.1.0-experimental",
+ "nativeManifest": "manifest.py",
+ "media": [
+  {
+   "path": "media/ot-setup.png",
+   "captureType": "emulator",
+   "caption": "Select a track, hold FUNC and press SRC, move DOWN to BLKPYRAMD and press YES. The side column marks the track with a 3, and the right half shows the SETUP knobs WAVE, TUNE, SLID, GATE and VOL.",
+   "alt": "SRC SETUP with BLKPYRAMD selected in the machine list and WAVE, TUNE, SLID, GATE and VOL knobs; track 1 shows a 3 in the side column.",
+   "credit": "Modwerk contributors (headless capture)",
+   "license": "LicenseRef-OT-UI-Documentation",
+   "source": "original",
+   "otUi": {
+    "page": "SRC SETUP",
+    "shows": "location-and-controls",
+    "firmware": "1.40C",
+    "moduleVersion": "0.1.0-experimental",
+    "imageSha256": "20a0bd24f3fe6fe9437616e9970ceed591702b20bed642980544255eee91531b",
+    "setup": "Headless ot_emu; MKII panel, stopped transport; native card build of this draft with BlackPyramids alone (Keep stock FX2 on), empty scratch card; 128×64 LCD at integer scale 6."
+   }
+  },
+  {
+   "path": "media/ot-src.png",
+   "captureType": "emulator",
+   "caption": "Press SRC for the main page: PTCH, CUT, RES on top, ENV, DEC, ACC below. Place trigs and lock PTCH on them for a melody; turn CUT and RES while the pattern plays, and lock ACC on a step to accent it.",
+   "alt": "SRC page of BLKPYRAMD with PTCH, CUT, RES, ENV, DEC and ACC knobs; the footer reads SRC, BLKPYRAMD.",
+   "credit": "Modwerk contributors (headless capture)",
+   "license": "LicenseRef-OT-UI-Documentation",
+   "source": "original",
+   "otUi": {
+    "page": "SRC main",
+    "shows": "controls",
+    "firmware": "1.40C",
+    "moduleVersion": "0.1.0-experimental",
+    "imageSha256": "20a0bd24f3fe6fe9437616e9970ceed591702b20bed642980544255eee91531b",
+    "setup": "Headless ot_emu; MKII panel, stopped transport; native card build of this draft with BlackPyramids alone (Keep stock FX2 on), empty scratch card; 128×64 LCD at integer scale 6."
+   }
+  },
+  {
+   "path": "media/ot-machine-list.png",
+   "captureType": "emulator",
+   "caption": "Double-tap the track key on a BLKPYRAMD track to open the machine list. Choose another machine and press YES to leave BLKPYRAMD: the track's FLEX settings come back, and its own knobs return when you pick it again.",
+   "alt": "Machine list titled MACHINE: BLKPYRAMD with STATIC, FLEX, THRU, NEIGHBOR, PICKUP and BLKPYRAMD, the last one highlighted.",
+   "credit": "Modwerk contributors (headless capture)",
+   "license": "LicenseRef-OT-UI-Documentation",
+   "source": "original",
+   "otUi": {
+    "page": "Machine list",
+    "shows": "location",
+    "firmware": "1.40C",
+    "moduleVersion": "0.1.0-experimental",
+    "imageSha256": "20a0bd24f3fe6fe9437616e9970ceed591702b20bed642980544255eee91531b",
+    "setup": "Headless ot_emu; MKII panel, stopped transport; native card build of this draft with BlackPyramids alone (Keep stock FX2 on), empty scratch card; 128×64 LCD at integer scale 6."
+   }
+  }
+ ],
+ "id": "blackpyramids",
+ "key": "BLACKPYRAMIDS",
+ "name": "BlackPyramids",
+ "category": "machines",
+ "author": {
+  "github": "Zac-Kyoti",
+  "name": "Zac Kyoti",
+  "credits": [
+   "Zac Kyoti: the voice's DSP code, its calibration and voicing, the ColdFire machine, sequencer and live-play code, and its hardware testing, MIT.",
+   "Robin Schmidt: Open303, whose filter, oscillator and envelope algorithms the voice is adapted from, MIT (Copyright (c) 2009 Robin Schmidt).",
+   "repeat98: the Analog BD machine registration the machine code follows, MIT.",
+   "Modwerk contributors: the port onto the Modwerk builder and base, documentation."
+  ]
+ },
+ "presentation": {
+  "label": "303-style bass",
+  "family": "Bass synthesis",
+  "summary": "A 303-style bass voice on the DSP as a track machine, one per DSP core, played by the sequencer, the chromatic keys and MIDI.",
+  "overview": "BlackPyramids is a monophonic 303-style bass voice: a saw-to-square oscillator into a resonant 24 dB filter with its envelope, accent and slide, computed on the Octatrack DSP with the filter oversampled four times. It is a track machine named BLKPYRAMD, one on T1-T4 and one on T5-T8, upstream of the track's AMP, FX1 and FX2. A trig plays a note with the knobs of its step: lock PTCH for a melody, ACC for an accent, a slide trig glides.",
+  "highlights": [
+   "SRC: PTCH (C0-C8 as note names), CUT, RES, ENV, DEC and ACC; SETUP: WAVE, TUNE, SLID, GATE and VOL",
+   "Slide trigs glide without a retrigger; trigless trigs and locks after a note tie it",
+   "Chromatic keys over four octaves, MIDI notes and the track key play it live",
+   "Its knobs stay with the track when it switches to another machine and back",
+   "A stock OS opens the project with the track as FLEX"
+  ],
+  "usage": [
+   "Hold FUNC and press SRC, choose BLKPYRAMD and press YES; on a BLKPYRAMD track a double tap of the track key opens the machine list. One per DSP core: one on T1-T4, one on T5-T8.",
+   "Place trigs and lock PTCH on them for a melody, ACC for accents; a slide trig glides from the note before it.",
+   "SRC holds PTCH, CUT, RES, ENV, DEC and ACC; SRC SETUP holds WAVE, TUNE, SLID, GATE and VOL. AMP, FX1, FX2, the LFOs and scenes work as on any track.",
+   "Leaving BLKPYRAMD puts the track's FLEX settings back; coming back restores its own knobs."
+  ]
+ },
+ "controls": [
+  {
+   "name": "PTCH",
+   "default": 36,
+   "count": 97,
+   "doc": "The note, C0-C8, one semitone a value, shown as note names (C3 = 36). FUNC + turn steps a whole octave every three detents and keeps the note.",
+   "labels": null
+  },
+  {
+   "name": "CUT",
+   "default": 44,
+   "count": 128,
+   "doc": "Filter cutoff: 0-100 covers the original circuit's range evenly in octaves (about 206 Hz-1.6 kHz base cutoff), 101-127 one octave further.",
+   "labels": null
+  },
+  {
+   "name": "RES",
+   "default": 64,
+   "count": 128,
+   "doc": "Resonance, spaced so every step adds the same amount; above CUT 100 its top is eased so it cannot turn piercing.",
+   "labels": null
+  },
+  {
+   "name": "ENV",
+   "default": 32,
+   "count": 128,
+   "doc": "Filter envelope amount (env mod).",
+   "labels": null
+  },
+  {
+   "name": "DEC",
+   "default": 72,
+   "count": 128,
+   "doc": "Filter envelope decay, 50 ms-2 s, exponential (72 is about 400 ms).",
+   "labels": null
+  },
+  {
+   "name": "ACC",
+   "default": 100,
+   "count": 128,
+   "doc": "Accent scale for accented steps: a step's ACC lock times ACC / 127; a note without an ACC lock is not accented. MIDI notes above velocity 100 are accented.",
+   "labels": null
+  },
+  {
+   "name": "WAVE",
+   "default": 0,
+   "count": 128,
+   "doc": "SETUP: oscillator from saw (0) to square (127), a continuous blend at equal loudness.",
+   "labels": null
+  },
+  {
+   "name": "TUNE",
+   "default": 64,
+   "count": 128,
+   "doc": "SETUP: tuning, A4 = 400-480 Hz; 64 is 440 Hz.",
+   "labels": null
+  },
+  {
+   "name": "SLID",
+   "default": 73,
+   "count": 128,
+   "doc": "SETUP: slide time, 0-198 ms; the default is the original circuit's.",
+   "labels": null
+  },
+  {
+   "name": "GATE",
+   "default": 74,
+   "count": 128,
+   "doc": "SETUP: note length, (GATE + 1) / 128 of a step; the default is the original sequencer's gate.",
+   "labels": null
+  },
+  {
+   "name": "VOL",
+   "default": 99,
+   "count": 128,
+   "doc": "SETUP: 0 off, 1-64 clean (-30 dB to full), 65-127 driven into a soft clip (about +5.3 dB of drive at 99, +7.1 dB at 127), click-free across 64 / 65.",
+   "labels": null
+  }
+ ],
+ "compatibility": {
+  "firmware": "1.40C",
+  "effectId": null,
+  "location": "Track machine",
+  "uiClaims": [
+   "key:PAGE@CHROMATIC"
+  ],
+  "conflicts": [],
+  "limitations": [
+   "One voice per DSP core: one BlackPyramids track among T1-T4 and one among T5-T8; a second pick on the same half is refused.",
+   "With Scale Quantizer, set FOLLOW to OFF for every BLKPYRAMD track: Quantizer snaps a trig's pitch as a sample's, and BLKPYRAMD's PTCH is a note number.",
+   "Heaviest load: a square-wave voice under DJ EQ in both FX slots of all eight tracks leaves 2 % of a DSP core in the emulator and may crackle on the chip; a lighter stack or the saw fits.",
+   "Its ColdFire code runs from the DRAM runtime arena, which a set reserves once (about 10 MB of RAM) for all its DRAM modules.",
+   "Known issue: not yet tested on a unit over the Modwerk base."
+  ]
+ },
+ "resources": {
+  "recorded": "4 Nov 2026 (emulator, the MWBP1 image)",
+  "storage": {
+   "label": "DSP code",
+   "display": "936 / 932 P words",
+   "value": 936,
+   "unit": "P words",
+   "method": "static",
+   "conditions": "The voice's P words on payload A / B over SPRING REV's 1,063 (DARK REV's 35-word helper moved to its end), 2,119 Y and 248 X words a core, a 39,736-byte ColdFire runtime in DRAM.",
+   "source": "TESTING.md"
+  },
+  "processing": {
+   "label": "DSP execution",
+   "display": "530 instructions/sample",
+   "value": 530,
+   "unit": "instructions/sample",
+   "method": "emulator",
+   "conditions": "One square voice (the dearer wave) in ot_emu, the most its per-track span ran in a 32.65 s stress run; saw 413. Each core's whole loop under DJ EQ in both slots of every track peaks at 4,431 datasheet cycles a sample with the voice (3,828 without), of 4,535.",
+   "source": "TESTING.md"
+  },
+  "impact": {
+   "conditions": "Per active BlackPyramids voice, one per DSP core. Ratings express relative demand, not chip utilization.",
+   "cpu": {
+    "level": "moderate",
+    "basis": "measured-comparison",
+    "rationale": "Two voices add about 2,000 ColdFire instructions to the average frame interrupt and 12,199 to its longest (54,677 against 42,478 on the original OS), in the emulator.",
+    "source": "TESTING.md"
+   },
+   "dsp": {
+    "level": "high",
+    "basis": "measured-comparison",
+    "rationale": "About twice SPRING REV's worst (530 against 257.5 executed instructions a sample), one voice a core at most. Under the heaviest stock stack (DJ EQ in both slots of all eight tracks) a square voice leaves 2 % of the emulator's budget on its core.",
+    "source": "TESTING.md"
+   },
+   "memory": {
+    "level": "moderate",
+    "basis": "source-estimate",
+    "rationale": "SPRING REV's program words, 2,119 Y and 248 X words a core, a 39.7 KB runtime in DRAM and the set's one-time 10 MB DRAM runtime arena.",
+    "source": "TESTING.md"
+   }
+  }
+ },
+ "tests": {
+  "report": "TESTING.md",
+  "summary": "Card build MWBP1 (BlackPyramids alone, browser builder) flashed on the author's MKI on 4 November 2026: all eleven checks passed (pages, notes, slides, ties, accents, one voice a core, live play, other tracks, leaving and returning, FX2, save, reload and power cycle, a busy pattern). module:verify: 166 selections, 0 mismatches.",
+  "hardwareStatus": "reported",
+  "evidenceRevision": "c66cf6f93ce80fbc5c2ec99f209a8ecd7d82937c",
+  "gates": [],
+  "documentation": {
+   "tutorial": {
+    "title": "Play a slide line",
+    "steps": [
+     "In a disposable project, select track 1, hold FUNC and press SRC, move DOWN to BLKPYRAMD and press YES. Press SRC for PTCH, CUT, RES, ENV, DEC and ACC.",
+     "Place trigs on 1, 5, 9 and 13. Hold trig 5 and turn PTCH to lock a higher note; make trig 9 a slide trig and lock another note on it. Press PLAY and turn CUT and RES while it plays.",
+     "Hold trig 13 and turn ACC to lock an accent. Press STOP to end the notes; double-tap the track key and choose FLEX to leave BLKPYRAMD and get the track's FLEX settings back."
+    ]
+   },
+   "screenshots": [
+    "media/ot-setup.png",
+    "media/ot-src.png",
+    "media/ot-machine-list.png"
+   ],
+   "screenshotStyle": "black-and-white"
+  },
+  "qualification": {
+   "moduleVersion": "0.1.0-experimental",
+   "sourceSha256": "5836dbfe6e6d54138ebb8ab59fe482811e667c7e2afad88819f8b6e1219bb00d",
+   "imageSha256": "0b3b06413aa4335bb936b72e36f8ac761da4bd158cbbe137d768ff4a66e908b9",
+   "cycles": [
+    {
+     "processor": "dsp",
+     "worstCase": 9647,
+     "maxConfiguration": 70901,
+     "maxInstances": 2,
+     "budget": 72560,
+     "unit": "cycles/block",
+     "method": "emulator",
+     "conditions": {
+      "parameterExtremes": "WAVE 0 (saw) and 127 (square) compared; with the square, CUT, RES, ENV, ACC and VOL at 127 and ACC locks on every note: the voice's cost is set by WAVE alone (the square path), the other knobs and accents leave it unchanged.",
+      "parameterModulation": "Three active LFOs on every track and 15 locked slots on every step (PTCH locks among them) in the stress project; the voice recomputes its control record every frame, so moving knobs cost what still ones cost.",
+      "modeSwitching": "Notes, ties (trigless trigs and locks), slide trigs and rests in one line; the first notes after the transport start, while the voice's tables still arrive, included.",
+      "maxLoad": "Each core's whole four-track loop (core 1 P:17a..333, core 0 P:372..53e), every effect on the core and the voice included, with DJ EQ in FX1 and FX2 of all eight tracks (the dearest stock effect), every track playing, three LFOs per track and 15 locks per step, one square voice a core: peak 4,431.3 datasheet cycles a sample on core 0 (4,429.1 on core 1), x16 = 70,901 a block, against the 72,560-cycle budget (4,535 a sample). The original OS under the same stack: 3,828.4.",
+      "inputConditions": "Emulator, not chip timing: the load-audit build of ot_emu (datasheet cycles from opcodecycles.h, no memory stalls) on the MWBP1 MAIN OS flashed for the hardware report, 3,000 frames, the first 100 dropped. worstCase: the voice's added cost on its core under that stack, (4,431.3 - 3,828.4) x 16. The author's reference applies a chip factor of about x1.16 (its hardware meter on an earlier build); by that the peak above would exceed the budget, so this stack may crackle on the chip (README, Compatibility). With LO-FI on FX2 instead the peak is 4,167.3 (3,564.4 stock)."
+     },
+     "report": "TESTING.md"
+    },
+    {
+     "processor": "coldfire",
+     "worstCase": 12199,
+     "maxConfiguration": 54677,
+     "maxInstances": 2,
+     "budget": 95778,
+     "unit": "cycles/event",
+     "method": "emulator",
+     "conditions": {
+      "parameterExtremes": "Both voices (T1 and T5) at the dearest settings above, every note accented, the stress project's LFOs and locks on all eight tracks.",
+      "parameterModulation": "The voice's control record is rebuilt in the frame interrupt every frame for every BlackPyramids track, whatever moves; notes, slides, ties and accents come from the sequencer.",
+      "modeSwitching": "Transport start with the voice's tables still loading, then the stress pattern playing for 3,000 frames.",
+      "maxLoad": "The longest frame-interrupt episode (IPL 5 and above) after the project load: 54,677 instructions with both voices, against 42,478 on the original OS and 43,408 on MWBP1 with no BlackPyramids track (the glue's per-track checks and the core logger); mean 13,273 against 11,297.",
+      "inputConditions": "Emulator, not hardware: executed ColdFire instructions per interrupt episode from the load-audit build of ot_emu (OT_ISR_OUT), not cycles: cache and wait states are not modelled. worstCase: the longest episode's increase over the original OS with both voices. budget: one 362.8 us frame at 264 MHz."
+     },
+     "report": "TESTING.md"
+    }
+   ],
+   "memory": {
+    "regions": [
+     {
+      "name": "Voice code over SPRING REV's program words (936 on core 0, 932 on core 1)",
+      "space": "dsp-p",
+      "words": 1868,
+      "wordBits": 24,
+      "bytes": 5604,
+      "scope": "shared"
+     },
+     {
+      "name": "DARK REV's 35-word helper, moved to SPRING REV's end on both cores",
+      "space": "dsp-p",
+      "words": 70,
+      "wordBits": 24,
+      "bytes": 210,
+      "scope": "shared"
+     },
+     {
+      "name": "SPRING REV's five X records, rewritten with the voice's data (716 words a core)",
+      "space": "dsp-x",
+      "words": 1432,
+      "wordBits": 24,
+      "bytes": 4296,
+      "scope": "shared"
+     },
+     {
+      "name": "Working words X:$7b04-$7bfb on each core",
+      "space": "dsp-x",
+      "words": 496,
+      "wordBits": 24,
+      "bytes": 1488,
+      "scope": "shared"
+     },
+     {
+      "name": "Tables and voice state Y:$7a5-$feb on each core",
+      "space": "dsp-y",
+      "words": 4238,
+      "wordBits": 24,
+      "bytes": 12714,
+      "scope": "shared"
+     },
+     {
+      "name": "ColdFire runtime in DRAM",
+      "space": "sdram",
+      "words": 39736,
+      "wordBits": 8,
+      "bytes": 39736,
+      "scope": "shared"
+     },
+     {
+      "name": "The platform's DRAM runtime arena, reserved once for every DRAM unit in a set",
+      "space": "sdram",
+      "words": 10487808,
+      "wordBits": 8,
+      "bytes": 10487808,
+      "scope": "shared"
+     }
+    ],
+    "perInstanceBytes": 0,
+    "sharedBytes": 10551856,
+    "maxInstances": 2,
+    "totalBytes": 10551856,
+    "conditions": "Every word the voice and its runtime own on both cores, at most two voices (one a core). The DSP program words are SPRING REV's (it leaves the FX2 list); the arena is the fixed DRAM runtime reservation every set with a DRAM unit makes once, shared with any other DRAM module in the set. Counted from the author's reference and the module's data (upstream/), checked in the native build log (TESTING.md).",
+    "report": "TESTING.md"
+   },
+   "hardware": {
+    "kind": "functional",
+    "status": "reported",
+    "model": "MKI",
+    "testedOn": "2026-11-04",
+    "tester": "Zac Kyoti",
+    "sourceRevision": "c66cf6f93ce80fbc5c2ec99f209a8ecd7d82937c",
+    "imageSha256": "0b3b06413aa4335bb936b72e36f8ac761da4bd158cbbe137d768ff4a66e908b9",
+    "summary": "The author flashed Modwerk's browser-built card image of this source, BlackPyramids alone with Keep stock FX2 on (MWBP1), on an Octatrack MKI and reported all eleven checks passed: the machine in SRC SETUP, its pages, notes, slides, ties and accents, one voice a core, live play from the track key, chromatic keys and MIDI, other tracks as stock, leaving and returning with the knobs kept, SPRING REV gone and PLATE REV and DARK REV as stock, save, reload and a power cycle, and a busy pattern without crackle.",
+    "limitations": [
+     "A functional report: duration, project and material were not reported, and the checklist was confirmed as a whole.",
+     "No measured chip timing; not run on an MKII; not run beside other modules or over USB."
+    ],
+    "report": "TESTING.md"
+   },
+   "documentation": {
+    "tutorial": {
+     "title": "Play a slide line",
+     "steps": [
+      "In a disposable project, select track 1, hold FUNC and press SRC, move DOWN to BLKPYRAMD and press YES. Press SRC for PTCH, CUT, RES, ENV, DEC and ACC.",
+      "Place trigs on 1, 5, 9 and 13. Hold trig 5 and turn PTCH to lock a higher note; make trig 9 a slide trig and lock another note on it. Press PLAY and turn CUT and RES while it plays.",
+      "Hold trig 13 and turn ACC to lock an accent. Press STOP to end the notes; double-tap the track key and choose FLEX to leave BLKPYRAMD and get the track's FLEX settings back."
+     ]
+    },
+    "screenshots": [
+     "media/ot-setup.png",
+     "media/ot-src.png",
+     "media/ot-machine-list.png"
+    ],
+    "screenshotStyle": "black-and-white"
+   }
+  }
+ },
+ "source": {
+  "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
+  "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+  "path": "octabam-modules/blackpyramids-303"
+ },
+ "license": {
+  "spdx": "MIT",
+  "file": "LICENSE",
+  "declaration": "Only authored source and address/length/SHA-256 stock guards are imported from the exact pinned repository. Zac Kyoti's MIT terms and Open303's MIT notice (Robin Schmidt) are preserved. No firmware image, extracted stock instruction or table, built image or recording is distributed."
+ },
+ "access": {
+  "location": "Track machine list (SRC SETUP's MACHINE column): BLKPYRAMD, after PICKUP",
+  "steps": [
+   "Select an audio track with its TRACK key.",
+   "Hold FUNC and press SRC to open SRC SETUP. Move DOWN to BLKPYRAMD and press YES to assign it; one per DSP core (T1-T4, T5-T8).",
+   "Press SRC for PTCH, CUT, RES, ENV, DEC and ACC; hold FUNC and press SRC for WAVE, TUNE, SLID, GATE and VOL.",
+   "On a BLKPYRAMD track a double tap of the track key opens the machine list."
+  ],
+  "screenshots": [
+   "media/ot-setup.png",
+   "media/ot-src.png",
+   "media/ot-machine-list.png"
+  ]
+ }
+}

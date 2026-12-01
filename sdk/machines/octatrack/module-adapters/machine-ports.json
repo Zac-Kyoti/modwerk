@@ -1096,7 +1096,7 @@
   },
   "blackpyramids": {
    "sources": {
-    "sdk/drafts/blackpyramids/manifest.py": "b97927a3feb1d6f7edbd3e1462b410185f1b2dd5615475ebd10184651dce5b98",
+    "sdk/drafts/blackpyramids/manifest.py": "350c1b66db46c5965a70433d7fddb15b04962e1ea410ed0610ede5d9be138247",
     "sdk/drafts/blackpyramids/upstream/octabam-modules/blackpyramids-303/bp_runtime.s": "714f07e1b5154dc9bd8aed70330b65a3b3e36d359c671d7edcab359dd8bd07ad",
     "sdk/drafts/blackpyramids/upstream/octabam-modules/blackpyramids-303/manifest.py": "ac49d7738f77c0bb935c0d027a61f321a8257cb5688ac6bc64b3d34040fbfc2f"
    },

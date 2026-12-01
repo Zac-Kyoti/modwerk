@@ -13,6 +13,11 @@ inside `upstream/` is edited here. This file re-exports that MODULE and changes 
     per-track source site's hook chain, so the field is dropped as the manifest loads;
   * no UI-loop detour: the author's bp_uitail (the one-per-core net, a jsr at the UI loop's tail 0x40062d1c) is
     the machine's ui_tick over the base (machine-ports.json), so that detour is dropped here;
+  * no idle-feed detour: the author's ot_idle_hook (the stock silent renderer 0x400047f0) sends a BLKPYRAMD track
+    whose core has not had its tables through ot_render, outside any lease. Over the base a refused lease falls back
+    to that renderer, so the signed record reached the stock source before the engine was placed and stopped the
+    core's frames (MKI, 30 November 2026). Every record goes through bp_render's lease instead, which the board grants
+    only once the engine is enabled on that core, and the tables stream through it;
   * no conflicts: the author's are card-build placements (ANALOG BD, SPRING REV, SYNTH MACHINE, ...). Over the base
     the machine table, the take hooks and the DSP hook chain carry BLKPYRAMD beside each of them.
 """
@@ -45,7 +50,7 @@ MODULE = dataclasses.replace(
     key="BLACKPYRAMIDS",
     doc="BLKPYRAMD: a 303-style voice (adapted from Open303, recalibrated on the original circuit) as a track machine, "
         "one per DSP core, played by the sequencer, the chromatic keys and MIDI.",
-    detours=tuple(d for d in MODULE.detours if d.symbol != "bp_uitail"),
+    detours=tuple(d for d in MODULE.detours if d.symbol not in ("bp_uitail", "ot_idle_hook")),
     conflicts=(),
     category=Category.MACHINES, author="Zac Kyoti", author_url="https://github.com/Zac-Kyoti",
     proof=Proof.HARDWARE,

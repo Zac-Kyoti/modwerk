@@ -388,7 +388,7 @@
  },
  "source": {
   "repository": "https://github.com/Zac-Kyoti/octatrack-kyoti-fw",
-  "revision": "e525f92778b110dd116dd5276fdf9fa15695efdd",
+  "revision": "2a85d72da62a8c9d38d99b893bf132ead2754a38",
   "path": "octabam-modules/blackpyramids-303"
  },
  "license": {

@@ -45,8 +45,8 @@ static const struct mw_dsp_region mw_dsp_regions[] = {
     {8u, 1u, 2u, 0, 0x3bdfeu, 0x202u}, /* keybus */
     {8u, 0u, 2u, 0, 0x7e00u, 0x200u}, /* keybus */
     {8u, 1u, 2u, 0, 0x7e00u, 0x200u}, /* keybus */
-    {16u, 0u, 1u, 0, 0x7b04u, 0xf8u}, /* blackpyramids */
-    {16u, 1u, 1u, 0, 0x7b04u, 0xf8u}, /* blackpyramids */
+    {16u, 0u, 1u, 0, 0x7c04u, 0xf8u}, /* blackpyramids */
+    {16u, 1u, 1u, 0, 0x7c04u, 0xf8u}, /* blackpyramids */
     {16u, 0u, 2u, 0, 0x7a5u, 0x847u}, /* blackpyramids */
     {16u, 1u, 2u, 0, 0x7a5u, 0x847u}, /* blackpyramids */
 };

@@ -20,7 +20,9 @@ sys.path.insert(0, str(ADAPTERS))
 import machine_ports  # noqa: E402
 from host_flags import SANITIZE  # noqa: E402
 FIVE = ('poly8', 'vector', 'synth', 'quantizer', 'analog-bassdrum')
-DRAFTS = ('blackpyramids',)  # ports of drafts (sdk/drafts/<id>): not in the vendored registry until listed
+# Ports of drafts (sdk/drafts/<id>): not in the vendored registry until listed, and checked only where the draft is in
+# this checkout (a base part lands before its module folder).
+DRAFTS = tuple(d for d in ('blackpyramids',) if (ROOT / 'sdk/drafts' / d).is_dir())
 INCLUDES = ['-I', OT / 'module-adapters', '-I', OT / 'elekloader', '-I', OT / 'include', '-I', ROOT / 'sdk/runtime/loader',
             '-I', ROOT / 'sdk/runtime/upload']
 
